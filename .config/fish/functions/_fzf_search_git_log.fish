@@ -13,7 +13,6 @@ function _fzf_search_git_log --description "Search the output of git log and pre
             set preview_cmd "$preview_cmd | $fzf_diff_highlighter"
         end
 
-        #$fzf_git_log_opts
         set -f selected_log_lines (
             git log --no-show-signature --color=always --format=format:$fzf_git_log_format --date=short | \
             __fzf_wrapper --ansi \
@@ -35,4 +34,3 @@ function _fzf_search_git_log --description "Search the output of git log and pre
 
     commandline --function repaint
 end
-
