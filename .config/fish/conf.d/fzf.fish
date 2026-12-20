@@ -17,5 +17,3 @@ set -gx FZF_DEFAULT_OPTS (string join -n ' ' '
   --color=spinner:#f6c177,info:#9ccfd8,separator:#44415a
   --color=pointer:#c4a7e7,marker:#eb6f92,prompt:#908caa
 ')
-
-#| sd '^#.*$' '' | string join -n ' ')

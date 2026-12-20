@@ -1,8 +1,16 @@
-# only exec once per shell
-set -q __fish_config_sourced; and exit
-set -g __fish_config_sourced 1
+# The XDG base directories at their defaults, set so that tools on macOS use
+# them rather than ~/Library.
+set -gx XDG_CONFIG_HOME $HOME/.config
+set -gx XDG_DATA_HOME $HOME/.local/share
+set -gx XDG_STATE_HOME $HOME/.local/state
+set -gx XDG_CACHE_HOME $HOME/.cache
 
-status is-interactive; and begin
+set -gx EDITOR nvim
+fish_add_path --global $HOME/.local/bin
+
+if status is-interactive
+    set -g fish_greeting
+
     # abbreviations
     abbr --add -- vi $EDITOR
     abbr --add -- vim $EDITOR
@@ -12,7 +20,7 @@ status is-interactive; and begin
 
     ## k8s
     abbr --add -- k kubectl
-    abbr --add -- kconf "kubectl config";
+    abbr --add -- kconf "kubectl config"
     abbr --add -- kc kubectx
     abbr --add -- kn kubens
     abbr --add -- kns kubens
@@ -24,10 +32,6 @@ status is-interactive; and begin
     if type -q eza
         alias ls eza
     end
-
-    # interactive shell init
-    set -gx EDITOR nvim
-    set -gx PATH $HOME/.local/bin $PATH
 
     atuin init fish --disable-ctrl-r --disable-up-arrow | source
     starship init fish | source
